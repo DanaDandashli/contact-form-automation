@@ -1,0 +1,132 @@
+{
+  "name": "Contact Form Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "first-workflow",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        32
+      ],
+      "id": "b3755cbd-30a9-4c1c-b13c-b3fac312d1a9",
+      "name": "Webhook",
+      "webhookId": "6dc89e6e-8429-4065-b115-cc471fbdf903"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=Thanks  {{ $('Insert Data').item.json.Name }} for filling the form!!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        352,
+        32
+      ],
+      "id": "548d83ca-daed-4da9-9403-5b6897b48d1d",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Thanks for filling out the form!!",
+        "emailType": "text",
+        "message": "=Hello  {{ $json.Name }},\n\nJust saw you filled out the form on our website. Our team will get back to you as soon as possible.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        176,
+        32
+      ],
+      "id": "ac9dfeb3-ac37-4b29-a0a1-ec1a017e1c58",
+      "name": "Send a message",
+      "webhookId": "84e6c8e0-8302-4389-b91e-75404df2444d"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list",
+          "cachedResultName": "",
+          "cachedResultUrl": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        32
+      ],
+      "id": "53989626-b5b6-4249-9367-f62ec6c3543a",
+      "name": "Insert Data"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Insert Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Data": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "077314b0-368b-4b23-b612-48a886ca27cc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "aefde77022bc222680b46ea8d50555cc923f46726a6ba80a43e595701bbe4700"
+  },
+  "id": "OVOZY0qNM0JnGDoz",
+  "tags": []
+}
